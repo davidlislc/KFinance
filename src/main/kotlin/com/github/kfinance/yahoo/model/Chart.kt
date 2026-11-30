@@ -5,7 +5,7 @@ class Chart {
     var currency: String? = null
     var exchangeTimezoneName: String? = null
     var timestamp: List<String>? = null
-    var indicators: com.github.kfinance.yahoo.model.Indicators? = null
+    var indicators: Indicators? = null
 
     override fun toString() = "Chart{symbol='$symbol', currency='$currency', exchangeTimezoneName='$exchangeTimezoneName', timestamp=$timestamp, indicators=$indicators}"
 }
