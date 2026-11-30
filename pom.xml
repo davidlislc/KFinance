@@ -9,8 +9,8 @@
     <description>Kotlin wrapper for Yahoo Finance API with chart data retrieval</description>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <kotlin.version>2.1.21</kotlin.version>
-        <maven.compiler.release>11</maven.compiler.release>
+        <kotlin.version>2.4.21</kotlin.version>
+        <maven.compiler.release>25</maven.compiler.release>
         <junit.version>5.11.4</junit.version>
     </properties>
     <dependencies>
@@ -43,7 +43,7 @@
                     <execution><id>compile</id><goals><goal>compile</goal></goals></execution>
                     <execution><id>test-compile</id><goals><goal>test-compile</goal></goals></execution>
                 </executions>
-                <configuration><jvmTarget>11</jvmTarget></configuration>
+                <configuration><jvmTarget>25</jvmTarget></configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -74,7 +74,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <release>11</release>
+                    <release>25</release>
                 </configuration>
             </plugin>
             <plugin>
