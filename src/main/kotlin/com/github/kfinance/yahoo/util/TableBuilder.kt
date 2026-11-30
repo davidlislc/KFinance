@@ -1,6 +1,7 @@
-package com.github.hitzseb.yahoo.util
+package com.github.kfinance.yahoo.util
 
-import com.github.hitzseb.yahoo.model.Chart
+import com.github.kfinance.yahoo.model.Chart
+
 
 object TableBuilder {
     @JvmStatic

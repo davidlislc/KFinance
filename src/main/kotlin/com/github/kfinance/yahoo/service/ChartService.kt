@@ -1,8 +1,8 @@
-package com.github.hitzseb.yahoo.service
+package com.github.kfinance.yahoo.service
 
-import com.github.hitzseb.yahoo.client.YahooApiClient
-import com.github.hitzseb.yahoo.model.Chart
-import com.github.hitzseb.yahoo.util.TimestampConverter
+import com.github.kfinance.yahoo.client.YahooApiClient
+import com.github.kfinance.yahoo.model.Chart
+import com.github.kfinance.yahoo.util.TimestampConverter
 import java.io.IOException
 import java.net.URI
 import java.net.http.HttpRequest
@@ -11,7 +11,7 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 class ChartService @JvmOverloads constructor(
-    private val apiClient: YahooApiClient = YahooApiClient(),
+    private val apiClient: com.github.kfinance.yahoo.client.YahooApiClient = YahooApiClient(),
     private val executor: ExecutorService = Executors.newCachedThreadPool()
 ) {
     @JvmOverloads

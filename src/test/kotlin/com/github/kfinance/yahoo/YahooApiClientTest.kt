@@ -1,6 +1,6 @@
-package com.github.hitzseb.yahoo
+package com.github.kfinance.yahoo
 
-import com.github.hitzseb.yahoo.client.YahooApiClient
+import com.github.kfinance.yahoo.client.YahooApiClient
 import com.sun.net.httpserver.HttpServer
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows

@@ -1,8 +1,8 @@
-package com.github.hitzseb.yahoo
+package com.github.kfinance.yahoo
 
-import com.github.hitzseb.yahoo.mapper.ChartMapper
-import com.github.hitzseb.yahoo.model.Chart
-import com.github.hitzseb.yahoo.util.TimestampConverter
+import com.github.kfinance.yahoo.mapper.ChartMapper
+import com.github.kfinance.yahoo.model.Chart
+import com.github.kfinance.yahoo.util.TimestampConverter
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 

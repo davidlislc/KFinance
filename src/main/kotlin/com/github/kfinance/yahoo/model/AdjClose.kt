@@ -1,4 +1,4 @@
-package com.github.hitzseb.yahoo.model
+package com.github.kfinance.yahoo.model
 
 class AdjClose {
     var adjclose: List<Double?>? = null
