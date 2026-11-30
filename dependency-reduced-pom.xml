@@ -35,7 +35,7 @@
           </execution>
         </executions>
         <configuration>
-          <jvmTarget>11</jvmTarget>
+          <jvmTarget>25</jvmTarget>
         </configuration>
       </plugin>
       <plugin>
@@ -66,7 +66,7 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <release>11</release>
+          <release>25</release>
         </configuration>
       </plugin>
       <plugin>
@@ -106,9 +106,9 @@
     </dependency>
   </dependencies>
   <properties>
-    <maven.compiler.release>11</maven.compiler.release>
-    <kotlin.version>2.1.21</kotlin.version>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit.version>5.11.4</junit.version>
+    <kotlin.version>2.4.21</kotlin.version>
   </properties>
 </project>
