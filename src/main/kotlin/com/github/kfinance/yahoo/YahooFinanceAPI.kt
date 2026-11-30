@@ -2,7 +2,6 @@ package com.github.kfinance.yahoo
 
 import com.github.kfinance.yahoo.model.Chart
 import com.github.kfinance.yahoo.service.ChartService
-import com.github.kfinance.yahoo.util.TableBuilder
 import java.io.IOException
 
 class YahooFinanceAPI @JvmOverloads constructor(private val chartService: ChartService = ChartService()) {
@@ -14,7 +13,7 @@ class YahooFinanceAPI @JvmOverloads constructor(private val chartService: ChartS
         period1: String,
         period2: String,
         timezone: String? = null
-    ): Chart =
+    ): Result<Chart> =
         chartService.getChartByPeriod(symbol, interval, period1, period2, timezone)
 
     @JvmOverloads
@@ -25,12 +24,12 @@ class YahooFinanceAPI @JvmOverloads constructor(private val chartService: ChartS
         period1: String,
         period2: String,
         timezone: String? = null
-    ): List<Chart> =
+    ): Result<List<Chart>> =
         chartService.getChartsByPeriod(symbols, interval, period1, period2, timezone)
 
     @JvmOverloads
     @Throws(IOException::class, InterruptedException::class)
-    fun getChartByRange(symbol: String, interval: String?, range: String?, timezone: String? = null): Chart =
+    fun getChartByRange(symbol: String, interval: String?, range: String?, timezone: String? = null): Result<Chart> =
         chartService.getChartByRange(symbol, interval, range, timezone)
 
     @JvmOverloads
@@ -40,11 +39,6 @@ class YahooFinanceAPI @JvmOverloads constructor(private val chartService: ChartS
         interval: String?,
         range: String?,
         timezone: String? = null
-    ): List<Chart> =
+    ): Result<List<Chart>> =
         chartService.getChartsByRange(symbols, interval, range, timezone)
-
-    companion object {
-        @JvmStatic
-        fun buildTable(chart: Chart): String = TableBuilder.buildFromChart(chart)
-    }
 }
