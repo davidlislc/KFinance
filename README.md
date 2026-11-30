@@ -5,9 +5,9 @@ A Kotlin port of [jfinance](https://github.com/davidlislc/jfinance), providing a
 ## Usage
 
 ```kotlin
-import com.github.kfinance.yahoo.YahooFinanceAPI
+import com.github.kfinance.yahoo.ChartService()
 
-val api = YahooFinanceAPI()
+val api = ChartService()
 api.getChartByRange("AAPL", "1h", "1d", "America/New_York")
     .onSuccess { println(it) }
     .onFailure { System.err.println("Chart request failed: ${it.message}") }

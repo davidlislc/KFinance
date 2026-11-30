@@ -1,13 +1,11 @@
 package com.github.kfinance.yahoo
 
-import com.github.kfinance.yahoo.service.ChartService
 import kotlin.system.exitProcess
 
 object SmokeTest {
     @JvmStatic
     fun main(args: Array<String>) {
         val symbol = args.firstOrNull() ?: "AAPL"
-        //val chartService: ChartService = ChartService()
         val api = ChartService()
 
         report("Range query", api.getChartByRange(symbol, "1h", "1d", "America/New_York")) {

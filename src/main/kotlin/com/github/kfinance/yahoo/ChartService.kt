@@ -1,4 +1,4 @@
-package com.github.kfinance.yahoo.service
+package com.github.kfinance.yahoo
 
 import com.github.kfinance.yahoo.client.YahooApiClient
 import com.github.kfinance.yahoo.model.Chart
