@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,5 +24,13 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Build and run tests
-        run: mvn -B verify
+      - name: Build, test, and package
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Upload packaged JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: yahoofinance-jars
+          path: target/*.jar
+          if-no-files-found: error
+          retention-days: 14
