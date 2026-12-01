@@ -5,20 +5,30 @@ A Kotlin port of [jfinance](https://github.com/davidlislc/jfinance), providing a
 ## Usage
 
 ```kotlin
-import com.github.kfinance.yahoo.ChartService()
+import com.github.kfinance.yahoo.service.PriceBarService
 
-val api = ChartService()
+val api = PriceBarService()
+val symbols = listOf("AAPL", "MSFT")
+
 api.getChartByRange("AAPL", "1h", "1d", "America/New_York")
-    .onSuccess { println(it) }
-    .onFailure { System.err.println("Chart request failed: ${it.message}") }
+    .onSuccess { bars -> bars.forEach(::println) }
+    .onFailure { System.err.println("Range query failed: ${it.message}") }
 
 api.getChartByPeriod("AAPL", "5d", "2024-03-01", "2024-04-01")
-    .onSuccess { println(it) }
-    .onFailure { System.err.println("Historical query failed: ${it.message}") }
+    .onSuccess { bars -> bars.forEach(::println) }
+    .onFailure { System.err.println("Period query failed: ${it.message}") }
 
-api.getChartsByRange(listOf("AAPL", "MSFT"), "1d", "5d")
-    .onSuccess { charts -> charts.forEach { println(it) } }
-    .onFailure { System.err.println("Multiple-symbol query failed: ${it.message}") }
+api.getChartsByRange(symbols, "1d", "5d")
+    .onSuccess { results ->
+        results.forEachIndexed { index, bars -> println("${symbols[index]}: $bars") }
+    }
+    .onFailure { System.err.println("Multiple-symbol range query failed: ${it.message}") }
+
+api.getChartsByPeriod(symbols, "5d", "2024-03-01", "2024-04-01")
+    .onSuccess { results ->
+        results.forEachIndexed { index, bars -> println("${symbols[index]}: $bars") }
+    }
+    .onFailure { System.err.println("Multiple-symbol period query failed: ${it.message}") }
 ```
 
 Range and period methods also accept an optional output timezone. Period dates are interpreted at midnight in America/New_York, as in jfinance. Multiple-symbol methods fetch concurrently and retain input order.
