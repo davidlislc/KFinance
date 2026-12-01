@@ -1,7 +1,6 @@
 package com.github.kfinance.yahoo.service
 
 import com.github.kfinance.yahoo.model.PriceBar
-import com.github.kfinance.yahoo.model.toPriceBars
 
 class PriceBarService @JvmOverloads constructor(
     private val chartService: ChartService = ChartService()
