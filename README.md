@@ -32,6 +32,7 @@ api.getChartsByPeriod(symbols, "5d", "2024-03-01", "2024-04-01")
 ```
 
 Range and period methods also accept an optional output timezone. Period dates are interpreted at midnight in America/New_York, as in jfinance. Multiple-symbol methods fetch concurrently and retain input order.
+For daily and longer intervals, price bar `tradeTime` values use midnight on the returned date; intraday bars retain their returned time.
 Requests return `Result`; check `isSuccess`/`isFailure` or use `onSuccess`/`onFailure` to handle errors. A failed request makes a multiple-symbol operation fail as a whole.
 
 Valid intervals: `1m`, `2m`, `5m`, `15m`, `30m`, `60m`, `90m`, `1h`, `1d`, `5d`, `1wk`, `1mo`, `3mo`. Valid ranges: `1d`, `5d`, `1mo`, `3mo`, `6mo`, `1y`, `2y`, `5y`, `10y`, `ytd`, `max`. Unrecognized intervals and ranges fall back to `1d` and `5d`, respectively.

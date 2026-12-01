@@ -2,6 +2,7 @@ package com.github.davidlislc.kfinance.model
 
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 class Chart {
     var symbol: String? = null
@@ -26,7 +27,11 @@ class Chart {
             if (open == null && high == null && low == null && close == null) null
             else PriceBar(
                 ticker = ticker,
-                tradeTime = LocalDateTime.parse(dates[i], java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")),
+                tradeTime = if (dates[i].length == 10) {
+                    LocalDate.parse(dates[i]).atStartOfDay()
+                } else {
+                    LocalDateTime.parse(dates[i], DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+                },
                 open = open, high = high, low = low, close = close, volume = volume
             )
         }
