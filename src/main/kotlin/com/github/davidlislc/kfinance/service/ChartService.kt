@@ -1,8 +1,8 @@
-package com.github.kfinance.yahoo.service
+package com.github.davidlislc.kfinance.service
 
-import com.github.kfinance.yahoo.client.YahooApiClient
-import com.github.kfinance.yahoo.model.Chart
-import com.github.kfinance.yahoo.util.TimestampConverter
+import com.github.davidlislc.kfinance.client.YahooApiClient
+import com.github.davidlislc.kfinance.model.Chart
+import com.github.davidlislc.kfinance.util.TimestampConverter
 import java.net.URI
 import java.net.URLEncoder
 import java.net.http.HttpRequest

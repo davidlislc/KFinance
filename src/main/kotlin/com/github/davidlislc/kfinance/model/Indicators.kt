@@ -1,4 +1,4 @@
-package com.github.kfinance.yahoo.model
+package com.github.davidlislc.kfinance.model
 
 class Indicators {
     var quote: List<Quote>? = null

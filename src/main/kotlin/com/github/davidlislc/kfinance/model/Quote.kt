@@ -1,4 +1,4 @@
-package com.github.kfinance.yahoo.model
+package com.github.davidlislc.kfinance.model
 
 class Quote {
     var low: List<Double?>? = null

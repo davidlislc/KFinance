@@ -1,4 +1,4 @@
-package com.github.kfinance.yahoo.mapper
+package com.github.davidlislc.kfinance.mapper
 
 import com.fasterxml.jackson.databind.JsonNode
 

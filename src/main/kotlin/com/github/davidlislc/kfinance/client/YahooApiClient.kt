@@ -1,7 +1,6 @@
-package com.github.kfinance.yahoo.client
+package com.github.davidlislc.kfinance.client
 
-import com.github.kfinance.yahoo.mapper.ChartMapper
-import com.github.kfinance.yahoo.model.Chart
+import com.github.davidlislc.kfinance.mapper.ChartMapper
 import java.io.IOException
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -10,7 +9,7 @@ import java.time.DateTimeException
 
 open class YahooApiClient @JvmOverloads constructor(private val httpClient: HttpClient = HttpClient.newHttpClient()) {
     @JvmOverloads
-    open fun sendChartRequest(request: HttpRequest, format: String, timezone: String? = null): Result<Chart> =
+    open fun sendChartRequest(request: HttpRequest, format: String, timezone: String? = null): Result<com.github.davidlislc.kfinance.model.Chart> =
         try {
             val response = httpClient.send(request, HttpResponse.BodyHandlers.ofString())
             if (response.statusCode() != 200) {

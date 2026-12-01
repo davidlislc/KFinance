@@ -1,8 +1,8 @@
-package com.github.kfinance.yahoo
+package com.github.davidlislc.kfinance
 
+import com.github.davidlislc.kfinance.service.ChartService
+import com.github.davidlislc.kfinance.service.PriceBarService
 import kotlin.system.exitProcess
-import com.github.kfinance.yahoo.service.ChartService
-import com.github.kfinance.yahoo.service.PriceBarService
 
 object SmokeTest {
     @JvmStatic

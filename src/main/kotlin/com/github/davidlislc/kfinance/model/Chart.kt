@@ -1,4 +1,4 @@
-package com.github.kfinance.yahoo.model
+package com.github.davidlislc.kfinance.model
 
 import java.time.LocalDate
 import java.time.LocalDateTime

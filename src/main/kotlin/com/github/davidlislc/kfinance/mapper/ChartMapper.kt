@@ -1,11 +1,11 @@
-package com.github.kfinance.yahoo.mapper
+package com.github.davidlislc.kfinance.mapper
 
 import com.fasterxml.jackson.databind.ObjectMapper
-import com.github.kfinance.yahoo.model.AdjClose
-import com.github.kfinance.yahoo.model.Chart
-import com.github.kfinance.yahoo.model.Indicators
-import com.github.kfinance.yahoo.model.Quote
-import com.github.kfinance.yahoo.util.TimestampConverter
+import com.github.davidlislc.kfinance.model.AdjClose
+import com.github.davidlislc.kfinance.model.Chart
+import com.github.davidlislc.kfinance.model.Indicators
+import com.github.davidlislc.kfinance.model.Quote
+import com.github.davidlislc.kfinance.util.TimestampConverter
 import java.io.IOException
 
 object ChartMapper {

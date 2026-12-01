@@ -1,4 +1,4 @@
-package com.github.kfinance.yahoo.util
+package com.github.davidlislc.kfinance.util
 
 import java.time.Instant
 import java.time.LocalDate
