@@ -13,17 +13,23 @@ import java.util.concurrent.CompletionException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.ForkJoinPool
 import java.util.concurrent.RejectedExecutionException
+import java.util.logging.Logger
 
 class ChartService @JvmOverloads constructor(
     private val apiClient: YahooApiClient = YahooApiClient(),
     private val executor: ExecutorService = ForkJoinPool.commonPool()
 ) {
+    private val logger = Logger.getLogger(ChartService::class.java.name)
+
     @JvmOverloads
     fun getChartByRange(symbol: String, interval: String?, range: String?, timezone: String? = null): Result<Chart> {
+        logger.fine("Entering getChartByRange: symbol=$symbol, interval=$interval, range=$range, timezone=$timezone")
         val validInterval = validateInterval(interval)
         val validRange = if (range in VALID_RANGES) range else "5d"
         val request = buildRequest("${encodePathSegment(symbol)}?interval=$validInterval&range=$validRange")
-        return apiClient.sendChartRequest(request, getFormat(validInterval), timezone)
+        val result = apiClient.sendChartRequest(request, getFormat(validInterval), timezone)
+        logResult("getChartByRange", result)
+        return result
     }
 
     @JvmOverloads
@@ -32,8 +38,12 @@ class ChartService @JvmOverloads constructor(
         interval: String?,
         range: String?,
         timezone: String? = null
-    ): Result<List<Chart>> =
-        fetchCharts(symbols) { getChartByRange(it, interval, range, timezone) }
+    ): Result<List<Chart>> {
+        logger.fine("Entering getChartsByRange: symbols=$symbols, interval=$interval, range=$range, timezone=$timezone")
+        val result = fetchCharts(symbols) { getChartByRange(it, interval, range, timezone) }
+        logResult("getChartsByRange", result)
+        return result
+    }
 
     @JvmOverloads
     fun getChartByPeriod(
@@ -43,11 +53,14 @@ class ChartService @JvmOverloads constructor(
         period2: String,
         timezone: String? = null
     ): Result<Chart> {
+        logger.fine("Entering getChartByPeriod: symbol=$symbol, interval=$interval, period1=$period1, period2=$period2, timezone=$timezone")
         val validInterval = validateInterval(interval)
         val start = TimestampConverter.convertDateToTimestamp(period1)
         val end = TimestampConverter.convertDateToTimestamp(period2)
         val request = buildRequest("${encodePathSegment(symbol)}?interval=$validInterval&period1=$start&period2=$end")
-        return apiClient.sendChartRequest(request, getFormat(validInterval), timezone)
+        val result = apiClient.sendChartRequest(request, getFormat(validInterval), timezone)
+        logResult("getChartByPeriod", result)
+        return result
     }
 
     @JvmOverloads
@@ -57,46 +70,81 @@ class ChartService @JvmOverloads constructor(
         period1: String,
         period2: String,
         timezone: String? = null
-    ): Result<List<Chart>> =
-        fetchCharts(symbols) { getChartByPeriod(it, interval, period1, period2, timezone) }
+    ): Result<List<Chart>> {
+        logger.fine("Entering getChartsByPeriod: symbols=$symbols, interval=$interval, period1=$period1, period2=$period2, timezone=$timezone")
+        val result = fetchCharts(symbols) { getChartByPeriod(it, interval, period1, period2, timezone) }
+        logResult("getChartsByPeriod", result)
+        return result
+    }
 
     private fun fetchCharts(symbols: List<String>, fetch: (String) -> Result<Chart>): Result<List<Chart>> {
+        logger.fine("Entering fetchCharts: count=${symbols.size}")
         val futures = try {
             symbols.map { symbol -> CompletableFuture.supplyAsync({ fetch(symbol) }, executor) }
         } catch (e: RejectedExecutionException) {
+            logger.log(java.util.logging.Level.WARNING, "fetchCharts rejected by executor", e)
             return Result.failure(e)
         }
 
         val results = try {
             futures.map { it.join() }
         } catch (e: CompletionException) {
+            logger.log(java.util.logging.Level.WARNING, "fetchCharts failed while joining futures", e)
             return Result.failure(e.cause ?: e)
         } catch (e: CancellationException) {
+            logger.log(java.util.logging.Level.WARNING, "fetchCharts was cancelled", e)
             return Result.failure(e)
         }
 
         val failure = results.firstNotNullOfOrNull { it.exceptionOrNull() }
         return if (failure == null) {
-            Result.success(results.map { it.getOrThrow() })
+            val charts = results.map { it.getOrThrow() }
+            logger.fine("fetchCharts completed successfully: count=${charts.size}")
+            Result.success(charts)
         } else {
+            logger.log(java.util.logging.Level.WARNING, "fetchCharts completed with a failure", failure)
             Result.failure(failure)
         }
     }
 
-    private fun validateInterval(interval: String?): String =
-        if (interval in VALID_INTERVALS) interval!! else "1d"
+    private fun validateInterval(interval: String?): String {
+        logger.fine("Entering validateInterval: interval=$interval")
+        val validInterval = if (interval in VALID_INTERVALS) interval!! else "1d"
+        logger.fine("Leaving validateInterval: validInterval=$validInterval")
+        return validInterval
+    }
 
-    private fun getFormat(interval: String): String =
-        if (VALID_INTERVALS.indexOf(interval) < VALID_INTERVALS.indexOf("1d")) "yyyy-MM-dd HH:mm" else "yyyy-MM-dd"
+    private fun getFormat(interval: String): String {
+        logger.fine("Entering getFormat: interval=$interval")
+        val format = if (VALID_INTERVALS.indexOf(interval) < VALID_INTERVALS.indexOf("1d")) "yyyy-MM-dd HH:mm" else "yyyy-MM-dd"
+        logger.fine("Leaving getFormat: format=$format")
+        return format
+    }
 
-    private fun buildRequest(path: String): HttpRequest = HttpRequest.newBuilder()
-        .uri(URI.create(BASE_URL + path))
-        .header("User-Agent", USER_AGENT)
-        .header("Accept", "*/*")
-        .build()
+    private fun buildRequest(path: String): HttpRequest {
+        logger.fine("Entering buildRequest: path=$path")
+        val request = HttpRequest.newBuilder()
+            .uri(URI.create(BASE_URL + path))
+            .header("User-Agent", USER_AGENT)
+            .header("Accept", "*/*")
+            .build()
+        logger.fine("Leaving buildRequest")
+        return request
+    }
 
-    private fun encodePathSegment(value: String): String =
-        URLEncoder.encode(value, StandardCharsets.UTF_8).replace("+", "%20")
+    private fun encodePathSegment(value: String): String {
+        logger.fine("Entering encodePathSegment")
+        val encoded = URLEncoder.encode(value, StandardCharsets.UTF_8).replace("+", "%20")
+        logger.fine("Leaving encodePathSegment")
+        return encoded
+    }
+
+    private fun <T> logResult(functionName: String, result: Result<T>) {
+        result.fold(
+            onSuccess = { logger.fine("$functionName completed successfully") },
+            onFailure = { error -> logger.log(java.util.logging.Level.WARNING, "$functionName failed", error) }
+        )
+    }
 
     companion object {
         private const val USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"

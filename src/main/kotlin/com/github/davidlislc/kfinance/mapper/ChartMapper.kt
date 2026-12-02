@@ -7,21 +7,32 @@ import com.github.davidlislc.kfinance.model.Indicators
 import com.github.davidlislc.kfinance.model.Quote
 import com.github.davidlislc.kfinance.util.TimestampConverter
 import java.io.IOException
+import java.util.logging.Logger
 
 object ChartMapper {
     private val objectMapper = ObjectMapper()
+    private val logger = Logger.getLogger(ChartMapper::class.java.name)
 
     @JvmStatic
     @Throws(IOException::class)
-    fun buildChartFromJson(jsonStr: String, format: String): Chart =
-        buildChart(jsonStr, format, null)
+    fun buildChartFromJson(jsonStr: String, format: String): Chart {
+        logger.fine("Entering buildChartFromJson: format=$format")
+        val chart = buildChart(jsonStr, format, null)
+        logger.fine("Leaving buildChartFromJson")
+        return chart
+    }
 
     @JvmStatic
     @Throws(IOException::class)
-    fun buildChartFromJson(jsonStr: String, format: String, timezone: String): Chart =
-        buildChart(jsonStr, format, timezone)
+    fun buildChartFromJson(jsonStr: String, format: String, timezone: String): Chart {
+        logger.fine("Entering buildChartFromJson: format=$format, timezone=$timezone")
+        val chart = buildChart(jsonStr, format, timezone)
+        logger.fine("Leaving buildChartFromJson")
+        return chart
+    }
 
     private fun buildChart(jsonStr: String, format: String, timezone: String?): Chart {
+        logger.fine("Entering buildChart: format=$format, timezone=$timezone")
         val result = objectMapper.readTree(jsonStr).at("/chart/result/0")
         val meta = result.at("/meta")
         val timestamps = result.at("/timestamp").map { it.asLong() }
@@ -42,7 +53,7 @@ object ChartMapper {
                 })
             }
         }
-        return Chart().apply {
+        val chart = Chart().apply {
             symbol = meta.get("symbol").asText()
             currency = meta.get("currency").asText()
             exchangeTimezoneName = meta.get("exchangeTimezoneName").asText()
@@ -53,5 +64,7 @@ object ChartMapper {
             }
             this.indicators = indicators
         }
+        logger.fine("Leaving buildChart: symbol=${chart.symbol}")
+        return chart
     }
 }

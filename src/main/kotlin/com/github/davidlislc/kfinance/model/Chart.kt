@@ -3,8 +3,11 @@ package com.github.davidlislc.kfinance.model
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import java.util.logging.Logger
 
 class Chart {
+    private val logger = Logger.getLogger(Chart::class.java.name)
+
     var symbol: String? = null
     var currency: String? = null
     var exchangeTimezoneName: String? = null
@@ -15,10 +18,15 @@ class Chart {
         "Chart{symbol='$symbol', currency='$currency', exchangeTimezoneName='$exchangeTimezoneName', timestamp=$timestamp, indicators=$indicators}"
 
     fun toPriceBars(): List<PriceBar> {
-        val dates = timestamp ?: return emptyList()
-        val ticker = symbol ?: return emptyList()
-        val quote = indicators?.quote?.firstOrNull() ?: return emptyList()
-        return dates.indices.mapNotNull { i ->
+        logger.fine("Entering toPriceBars")
+        val dates = timestamp
+        val ticker = symbol
+        val quote = indicators?.quote?.firstOrNull()
+        if (dates == null || ticker == null || quote == null) {
+            logger.warning("Leaving toPriceBars: missing timestamp, symbol, or quote data")
+            return emptyList()
+        }
+        val bars = dates.indices.mapNotNull { i ->
             val open = quote.open?.getOrNull(i)
             val high = quote.high?.getOrNull(i)
             val low = quote.low?.getOrNull(i)
@@ -35,6 +43,8 @@ class Chart {
                 open = open, high = high, low = low, close = close, volume = volume
             )
         }
+        logger.fine("Leaving toPriceBars: count=${bars.size}")
+        return bars
     }
 
 }
